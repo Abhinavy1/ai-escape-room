@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Escape Room Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#a29bfe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-9-9 9 9 0 0 1 9-9 9 9 0 0 1 9 9z"></path>
+                    <path d="M18 13a6 6 0 0 1-6 6 6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6z"></path>
+                    <path d="M15 10a3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3z"></path>
+                </svg>
+                <h1>AI Escape Room Assistant</h1>
+            </div>
+            <p class="tagline">Stuck on a puzzle? Let our AI help you escape!</p>
+        </header>
+
+        <main>
+            <div class="chat-container">
+                <div class="chat-box" id="chatBox">
+                    <div class="message ai-message">
+                        <div class="message-content">
+                            <p>Hello! I'm your Escape Room Assistant. I can help with:</p>
+                            <p>1. Text riddles (type or click examples)</p>
+                            <p>2. Image puzzles (upload or capture photos)</p>
+                            <p>3. Combined text + image challenges</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <textarea id="userInput" placeholder="Type your riddle or puzzle here..." rows="3"></textarea>
+                    <button id="sendButton"><i class="fas fa-paper-plane"></i> Solve</button>
+                </div>
+
+                <div class="media-options">
+                    <button id="uploadBtn" class="media-btn">
+                        <i class="fas fa-upload"></i> Upload Image
+                    </button>
+                    <button id="cameraBtn" class="media-btn">
+                        <i class="fas fa-camera"></i> Use Camera
+                    </button>
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                </div>
+            </div>
+
+            <div class="examples">
+                <h3>Try these examples:</h3>
+                <div class="example-buttons">
+                    <button class="example-btn">What has a head but no brain?</button>
+                    <button class="example-btn">I have keys but no locks. I have space but no room. You can enter but can't go outside. What am I?</button>
+                    <button class="example-btn">The more you take, the more you leave behind. What am I?</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Camera Modal -->
+    <div class="camera-modal" id="cameraModal">
+        <div class="camera-container">
+            <button class="close-camera" id="closeCamera">
+                <i class="fas fa-times"></i>
+            </button>
+            <video id="cameraFeed" autoplay playsinline></video>
+            <div class="camera-controls">
+                <button id="captureBtn" class="camera-btn">
+                    <i class="fas fa-camera"></i> Capture
+                </button>
+                <button id="switchCamera" class="camera-btn">
+                    <i class="fas fa-sync-alt"></i> Switch
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made by Abhinav Kumar | Reg no. 12302344</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
